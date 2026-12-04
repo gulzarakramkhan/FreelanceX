@@ -4,7 +4,7 @@ import asyncHandler from "../utils/asyncHandler.js";
 import {
   activeFreelancer,
   getFreelancerProfile,
-} from "../controllers/freelancerControllers.js";
+} from "../controllers/freelancerController.js";
 
 import upload from "../config/upload.js";
 
