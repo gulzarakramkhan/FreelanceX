@@ -1,4 +1,4 @@
-import projectModel from "../models/Project.js";
+import projectModel from "../models/Projects.js";
 
 async function createProject(req, res) {
   const { title, description, budget, requiredSkills, deadline } = req.body;
