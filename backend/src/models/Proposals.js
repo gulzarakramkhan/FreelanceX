@@ -1,20 +1,20 @@
 import mongoose from "mongoose";
 
 const proposalSchema = new mongoose.Schema(
-    {
-    project:{type: mongoose.Schema.Types.ObjectId, ref: "projects"},
-    freelancer:{type: mongoose.Schema.Types.ObjectId, ref: "freelancers"},
-    bidAmount:{type: Number},
-    completeDays:{type: Number},
+  {
+    project: { type: mongoose.Schema.Types.ObjectId, ref: "projects" },
+    freelancer: { type: mongoose.Schema.Types.ObjectId, ref: "freelancers" },
+    bidAmount: { type: Number },
+    completeDays: { type: Number },
     status: {
-        type: String,
-        enum: ["Pending", "Accepted", "Rejected"],
-        default: "Pending",
+      type: String,
+      enum: ["pending", "accept", "reject"],
+      default: "pending",
     },
-    proposalText:{type: String},
-},
-{ timestamps: true },
+    proposalText: { type: String },
+  },
+  { timestamps: true },
 );
 
-const proposalModel = mongoose.model("proposal", proposalSchema);
+const proposalModel = mongoose.model("proposals", proposalSchema);
 export default proposalModel;

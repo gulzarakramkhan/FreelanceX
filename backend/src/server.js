@@ -1,10 +1,12 @@
 import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+
 import connectToDB from "./config/db/connectToDB.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
-import cookieParser from "cookie-parser";
 import freelancerRoutes from "./routes/freelancerRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js";
 
@@ -12,6 +14,12 @@ const app = express();
 connectToDB(); // Connecting to database
 
 // Adding global middlewares
+app.use(
+  cors({
+    origin: process.env.MODE == "development" ? true : process.env.FRONTEND_URL,
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(cookieParser());
 app.use(errorMiddleware);
@@ -23,7 +31,7 @@ app.get("/health", (req, res) => {
 // Adding routes
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/freelancer", freelancerRoutes);
-app.use("/api/v1/project", projectRoutes);
+app.use("/api/v1/projects", projectRoutes);
 
 const PORT = process.env.PORT || 4400;
 

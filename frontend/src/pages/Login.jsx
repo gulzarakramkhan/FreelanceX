@@ -1,39 +1,40 @@
 import React, { useState } from "react";
-import styles from "./Register.module.css";
+import styles from "./Login.module.css";
 
-const Register = () => {
+const Login = () => {
   return (
-    <div className={styles.registerPage}>
-      {/* Left Side */}
+    <div className={styles.loginPage}>
+      {/* Left Panel */}
       <div className={styles.leftPanel}>
         <div className={styles.leftContent}>
           <div className={styles.illustration}>
             <div className={styles.imageWrapper}>
               <img
                 src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900"
-                alt="Workora community"
+                alt="Workora professionals"
               />
             </div>
 
             <div className={styles.floatingCard}>
               <span className={styles.cardIcon}>✓</span>
+
               <div>
-                <h4>Find Your Next Opportunity</h4>
-                <p>Connect. Collaborate. Grow.</p>
+                <h4>Great Work Starts Here</h4>
+                <p>Connect with amazing people.</p>
               </div>
             </div>
           </div>
 
           <div className={styles.leftText}>
             <h1>
-              Your Next Big
+              Welcome Back.
               <br />
-              Opportunity Starts <span>Here.</span>
+              Let's Get <span>Things Done.</span>
             </h1>
 
             <p>
-              Join a community where great ideas meet great talent. Find
-              projects, connect with professionals and get work done.
+              Your next opportunity is just one login away. Continue building,
+              collaborating and growing with SkillsBridge.
             </p>
           </div>
 
@@ -47,45 +48,32 @@ const Register = () => {
         </div>
       </div>
 
-      {/* Right Side */}
+      {/* Right Panel */}
       <div className={styles.rightPanel}>
         <div className={styles.formContainer}>
           <div className={styles.topText}>
             <p>
-              Already have an account?
-              <a href="/login"> Log in</a>
+              Don't have an account?
+              <a href="/register"> Sign up</a>
             </p>
           </div>
 
           <div className={styles.formHeader}>
-            <span className={styles.formBadge}>GET STARTED</span>
+            <span className={styles.formBadge}>WELCOME BACK</span>
 
-            <h2>Create your account</h2>
+            <h2>Log in to Workora</h2>
 
-            <p>Join Workora and start your journey today.</p>
+            <p>Enter your credentials to access your account.</p>
           </div>
 
           <form>
-            {/* Full Name */}
-            <div className={styles.formGroup}>
-              <label htmlFor="name">Full Name</label>
-
-              <input
-                id="name"
-                type="text"
-                name="name"
-                placeholder="Enter your full name"
-                required
-              />
-            </div>
-
             {/* Email */}
             <div className={styles.formGroup}>
               <label htmlFor="email">Email Address</label>
 
               <input
-                id="email"
                 type="email"
+                id="email"
                 name="email"
                 placeholder="you@example.com"
                 required
@@ -94,51 +82,34 @@ const Register = () => {
 
             {/* Password */}
             <div className={styles.formGroup}>
-              <label htmlFor="password">Password</label>
+              <div className={styles.passwordLabel}>
+                <label htmlFor="password">Password</label>
+              </div>
 
               <div className={styles.passwordWrapper}>
                 <input
+                  type="password"
                   id="password"
                   name="password"
-                  placeholder="Create a strong password"
-                  minLength={8}
+                  placeholder="Enter your password"
                   required
                 />
 
                 <button type="button" className={styles.showPassword}>
-                  {"Show"}
+                  Show
                 </button>
               </div>
-
-              <span className={styles.helperText}>
-                Use at least 8 characters.
-              </span>
             </div>
 
-            {/* Confirm Password */}
-            <div className={styles.formGroup}>
-              <label htmlFor="confirmPassword">Confirm Password</label>
-
-              <input
-                id="confirmPassword"
-                type="password"
-                name="confirmPassword"
-                placeholder="Re-enter your password"
-                minLength={8}
-                required
-              />
-            </div>
-
-            {/* Submit */}
+            {/* Login Button */}
             <button type="submit" className={styles.submitBtn}>
-              Create Account
-              <span>→</span>
+              Log In
             </button>
           </form>
 
           <p className={styles.bottomText}>
-            By joining SkillsBridge, you're taking the first step towards better
-            opportunities.
+            By continuing, you agree to SkillsBridge's Terms of Service and
+            Privacy Policy.
           </p>
         </div>
       </div>
@@ -146,4 +117,4 @@ const Register = () => {
   );
 };
 
-export default Register;
+export default Login;
